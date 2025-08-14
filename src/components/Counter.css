@@ -1,0 +1,226 @@
+.wix-counter-container {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.wix-counter-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.counter-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+}
+
+.counter-prefix,
+.counter-suffix {
+  opacity: 0.8;
+  font-weight: normal;
+  transition: all 0.3s ease;
+}
+
+.counter-number {
+  font-weight: inherit;
+  position: relative;
+  display: inline-block;
+  min-width: 1ch;
+  text-align: center;
+}
+
+.counter-number::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0;
+  transform: scaleX(0);
+  transition: all 0.3s ease;
+}
+
+.wix-counter-container:hover .counter-number::after {
+  opacity: 0.6;
+  transform: scaleX(1);
+}
+
+.counter-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  opacity: 0.6;
+  font-weight: normal;
+  pointer-events: none;
+  z-index: 1;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+}
+
+.counter-controls {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.wix-counter-container:hover .counter-controls {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.counter-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(10px);
+}
+
+.counter-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  border-color: rgba(0, 0, 0, 0.2);
+  transform: scale(1.1);
+}
+
+.counter-btn:active {
+  transform: scale(0.95);
+}
+
+.reset-btn {
+  color: #e74c3c;
+}
+
+.restart-btn {
+  color: #27ae60;
+}
+
+/* Animation classes */
+.counter-enter {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.counter-enter-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.3s ease;
+}
+
+.counter-exit {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.counter-exit-active {
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .wix-counter-container {
+    font-size: 32px !important;
+    padding: 15px !important;
+  }
+  
+  .counter-controls {
+    top: 4px;
+    right: 4px;
+  }
+  
+  .counter-btn {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wix-counter-container {
+    font-size: 24px !important;
+    padding: 10px !important;
+  }
+  
+  .counter-content {
+    gap: 4px;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .wix-counter-container {
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .counter-btn {
+    background: rgba(0, 0, 0, 0.8);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: #fff;
+  }
+  
+  .counter-btn:hover {
+    background: rgba(0, 0, 0, 1);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .wix-counter-container {
+    border-width: 2px;
+    border-color: currentColor;
+  }
+  
+  .counter-btn {
+    border-width: 2px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .wix-counter-container,
+  .counter-content,
+  .counter-number::after,
+  .counter-controls,
+  .counter-btn {
+    transition: none;
+  }
+  
+  .wix-counter-container:hover {
+    transform: none;
+  }
+  
+  .counter-hint {
+    animation: none;
+  }
+}
